@@ -1178,3 +1178,586 @@ body {
   .navbar-search { max-width: none; }
   .book-details-cover img { width: 130px; height: 170px; }
 }
+
+
+/* ═══════════════════════════════════════════════════════════════════
+   RATINGS — Star Rating Component
+   ═══════════════════════════════════════════════════════════════════ */
+
+.star-rating {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.star-row {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.star-icon {
+  display: inline-flex;
+  color: #d1d5db; /* empty */
+  transition: color 0.15s, transform 0.1s;
+  line-height: 1;
+}
+
+.star-icon.star-filled {
+  color: #f59e0b;
+}
+
+.star-icon.star-half {
+  color: #f59e0b;
+}
+
+.star-icon.star-empty {
+  color: #d1d5db;
+}
+
+.star-interactive .star-icon {
+  cursor: pointer;
+}
+
+.star-interactive .star-icon:hover,
+.star-interactive .star-icon:focus {
+  color: #f59e0b;
+  transform: scale(1.2);
+  outline: none;
+}
+
+.star-label {
+  font-size: 0.8rem;
+  color: var(--color-text-muted);
+  white-space: nowrap;
+}
+
+.star-label strong {
+  color: var(--color-text);
+  font-size: 0.85rem;
+}
+
+.star-count {
+  color: var(--color-text-muted);
+}
+
+/* Book card rating row */
+.book-card__rating {
+  margin: 4px 0 6px;
+}
+
+/* Rate-this-book block inside BookDetails cover column */
+.rate-this-book {
+  background: rgba(255,255,255,0.06);
+  border-radius: var(--radius-sm);
+  padding: 10px 12px;
+  text-align: center;
+}
+
+.rate-label {
+  font-size: 0.75rem;
+  color: var(--color-text-muted);
+  margin-bottom: 4px;
+}
+
+/* Invisible hover overlay spans — the visual stars are in StarRating */
+.star-hover-row {
+  display: none; /* we use StarRating interactive mode directly */
+}
+
+/* ═══════════════════════════════════════════════════════════════════
+   BUY / RENT — Section inside BookDetails
+   ═══════════════════════════════════════════════════════════════════ */
+
+.buy-rent-section {
+  margin-top: 24px;
+  padding: 20px;
+  background: linear-gradient(135deg, #f0f4ff 0%, #fdf4ff 100%);
+  border: 1px solid #e0e7ff;
+  border-radius: var(--radius);
+}
+
+.buy-rent-title {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--color-text);
+  margin-bottom: 14px;
+}
+
+.buy-rent-actions {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.btn-buy {
+  background: linear-gradient(135deg, #4f46e5, #7c3aed);
+  color: #fff;
+  border: none;
+  padding: 10px 22px;
+  border-radius: 8px;
+  font-weight: 600;
+  font-size: 0.9rem;
+  display: inline-flex;
+  align-items: center;
+  transition: opacity 0.2s, transform 0.15s;
+}
+.btn-buy:hover {
+  color: #fff;
+  opacity: 0.9;
+  transform: translateY(-1px);
+}
+
+.btn-rent {
+  background: linear-gradient(135deg, #f59e0b, #d97706);
+  color: #fff;
+  border: none;
+  padding: 10px 22px;
+  border-radius: 8px;
+  font-weight: 600;
+  font-size: 0.9rem;
+  display: inline-flex;
+  align-items: center;
+  transition: opacity 0.2s, transform 0.15s;
+}
+.btn-rent:hover {
+  color: #fff;
+  opacity: 0.9;
+  transform: translateY(-1px);
+}
+
+/* ── Rent Duration Modal ── */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1050;
+  backdrop-filter: blur(2px);
+}
+
+.rent-modal {
+  background: var(--color-surface);
+  border-radius: var(--radius);
+  padding: 28px;
+  width: 360px;
+  max-width: 95vw;
+  box-shadow: var(--shadow-lg);
+}
+
+.rent-days-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+}
+
+.rent-day-btn {
+  border: 2px solid var(--color-border);
+  background: var(--color-bg);
+  border-radius: 8px;
+  padding: 10px 4px;
+  text-align: center;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--color-text);
+  cursor: pointer;
+  transition: border-color 0.15s, background 0.15s;
+}
+.rent-day-btn small {
+  display: block;
+  font-weight: 400;
+  color: var(--color-text-muted);
+}
+.rent-day-btn.active {
+  border-color: var(--color-primary);
+  background: #eef2ff;
+  color: var(--color-primary);
+}
+
+.rent-custom-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.rent-custom-row label {
+  white-space: nowrap;
+  font-size: 0.85rem;
+}
+.rent-custom-row input {
+  max-width: 100px;
+}
+
+.rent-modal-total {
+  margin-top: 12px;
+  font-size: 1.1rem;
+  color: var(--color-text);
+  text-align: center;
+  padding: 10px;
+  background: var(--color-bg);
+  border-radius: var(--radius-sm);
+}
+
+/* ═══════════════════════════════════════════════════════════════════
+   PAYMENT PAGE
+   ═══════════════════════════════════════════════════════════════════ */
+
+.payment-layout {
+  display: grid;
+  grid-template-columns: 320px 1fr;
+  gap: 24px;
+  max-width: 900px;
+}
+
+@media (max-width: 768px) {
+  .payment-layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ── Summary card ── */
+.payment-summary-card,
+.payment-form-card {
+  background: var(--color-surface);
+  border-radius: var(--radius);
+  padding: 24px;
+  box-shadow: var(--shadow);
+  height: fit-content;
+}
+
+.payment-section-title {
+  font-weight: 700;
+  color: var(--color-text);
+  margin-bottom: 18px;
+  font-size: 1rem;
+  border-bottom: 2px solid var(--color-border);
+  padding-bottom: 10px;
+}
+
+.payment-book-row {
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+  margin-bottom: 16px;
+}
+
+.payment-book-cover {
+  width: 60px;
+  height: 80px;
+  object-fit: cover;
+  border-radius: 4px;
+  flex-shrink: 0;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.12);
+}
+
+.payment-book-title {
+  font-weight: 600;
+  font-size: 0.9rem;
+  color: var(--color-text);
+  margin: 0 0 2px;
+  line-height: 1.3;
+}
+
+.payment-book-author {
+  font-size: 0.8rem;
+  color: var(--color-text-muted);
+  margin: 0 0 6px;
+}
+
+.payment-divider {
+  border-color: var(--color-border);
+  margin: 12px 0;
+}
+
+.payment-price-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.88rem;
+  color: var(--color-text);
+  margin-bottom: 6px;
+}
+
+.payment-total {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--color-primary);
+}
+
+.payment-secure-note {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.75rem;
+  color: var(--color-green);
+  margin-top: 14px;
+  font-weight: 500;
+}
+
+/* ── Method Tabs ── */
+.payment-method-tabs {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 20px;
+}
+
+.payment-method-tab {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 9px 10px;
+  border: 2px solid var(--color-border);
+  background: var(--color-bg);
+  border-radius: 8px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--color-text-muted);
+  cursor: pointer;
+  transition: border-color 0.15s, color 0.15s, background 0.15s;
+}
+
+.payment-method-tab.active {
+  border-color: var(--color-primary);
+  color: var(--color-primary);
+  background: #eef2ff;
+}
+
+/* ── Fields ── */
+.payment-fields {
+  animation: fadeInUp 0.2s ease;
+}
+
+.payment-input {
+  border-radius: 8px;
+  border: 1.5px solid var(--color-border);
+  font-size: 0.9rem;
+  padding: 10px 14px;
+  transition: border-color 0.2s;
+}
+.payment-input:focus {
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 3px rgba(79,70,229,0.12);
+}
+
+.payment-row-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+/* Card logos */
+.payment-card-logos {
+  display: flex;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.card-logo {
+  padding: 3px 10px;
+  border-radius: 4px;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.5px;
+}
+.card-logo.visa   { background: #1a1f71; color: #fff; }
+.card-logo.mc     { background: #eb001b; color: #fff; }
+.card-logo.rupay  { background: #0a4b8c; color: #fff; }
+
+/* UPI apps */
+.upi-apps-row {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 4px;
+}
+
+.upi-app-pill {
+  padding: 5px 14px;
+  border-radius: 20px;
+  background: var(--color-bg);
+  border: 1.5px solid var(--color-border);
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--color-text);
+  cursor: default;
+}
+
+/* Select wrapper */
+.payment-select-wrap {
+  position: relative;
+}
+.payment-select-icon {
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  pointer-events: none;
+  color: var(--color-text-muted);
+}
+
+/* Pay button */
+.btn-pay {
+  background: linear-gradient(135deg, #4f46e5, #7c3aed);
+  color: #fff;
+  border: none;
+  border-radius: 10px;
+  padding: 13px;
+  font-size: 1rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: opacity 0.2s, transform 0.15s;
+}
+.btn-pay:hover:not(:disabled) {
+  color: #fff;
+  opacity: 0.92;
+  transform: translateY(-1px);
+}
+.btn-pay:disabled {
+  opacity: 0.75;
+  cursor: not-allowed;
+}
+
+.payment-disclaimer {
+  font-size: 0.72rem;
+  color: var(--color-text-muted);
+  text-align: center;
+  margin-top: 10px;
+  margin-bottom: 0;
+}
+
+/* ── Success screen ── */
+.payment-success-card {
+  background: var(--color-surface);
+  border-radius: var(--radius);
+  padding: 48px 36px;
+  text-align: center;
+  max-width: 480px;
+  margin: 40px auto;
+  box-shadow: var(--shadow-lg);
+}
+
+.payment-success-icon {
+  color: var(--color-green);
+  margin-bottom: 18px;
+}
+
+.payment-success-sub {
+  color: var(--color-text-muted);
+  margin-bottom: 16px;
+  font-size: 0.95rem;
+}
+
+.payment-success-amount {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--color-primary);
+  background: #eef2ff;
+  border-radius: 8px;
+  padding: 10px 18px;
+  display: inline-block;
+  margin-bottom: 24px;
+}
+
+.payment-success-actions {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ═══════════════════════════════════════════════════════════════════
+   BUY / RENT — BookCard inline buttons
+   ═══════════════════════════════════════════════════════════════════ */
+
+.book-card__buy-rent {
+  display: flex;
+  gap: 6px;
+  margin-top: 6px;
+}
+
+.btn-card-buy,
+.btn-card-rent {
+  flex: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  padding: 4px 6px;
+  border: none;
+  border-radius: 6px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: opacity 0.15s, transform 0.1s;
+  white-space: nowrap;
+}
+
+.btn-card-buy {
+  background: linear-gradient(135deg, #4f46e5, #7c3aed);
+  color: #fff;
+}
+
+.btn-card-rent {
+  background: linear-gradient(135deg, #f59e0b, #d97706);
+  color: #fff;
+}
+
+.btn-card-buy:hover,
+.btn-card-rent:hover {
+  opacity: 0.88;
+  transform: translateY(-1px);
+}
+
+/* ═══════════════════════════════════════════════════════════════════
+   BUY / RENT — BookTable inline buttons
+   ═══════════════════════════════════════════════════════════════════ */
+
+.table-buy-rent {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  align-items: center;
+}
+
+.btn-table-buy,
+.btn-table-rent {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 10px;
+  border: none;
+  border-radius: 5px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: opacity 0.15s;
+  white-space: nowrap;
+  min-width: 80px;
+  justify-content: center;
+}
+
+.btn-table-buy {
+  background: linear-gradient(135deg, #4f46e5, #7c3aed);
+  color: #fff;
+}
+
+.btn-table-rent {
+  background: linear-gradient(135deg, #f59e0b, #d97706);
+  color: #fff;
+}
+
+.btn-table-buy:hover,
+.btn-table-rent:hover {
+  opacity: 0.85;
+}

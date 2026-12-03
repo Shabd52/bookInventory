@@ -13,6 +13,7 @@ import EditBook from './pages/EditBook';
 import BookDetails from './pages/BookDetails';
 import Categories from './pages/Categories';
 import Inventory from './pages/Inventory';
+import PaymentPage from './pages/PaymentPage';
 
 function App() {
   const [sidebarOpen, setSidebarOpen] = useState(false);
@@ -41,13 +42,14 @@ function App() {
 
           <main className="main-content">
             <Routes>
-              <Route path="/" element={<Dashboard />} />
-              <Route path="/books" element={<Books />} />
-              <Route path="/books/add" element={<AddBook />} />
-              <Route path="/books/:id" element={<BookDetails />} />
+              <Route path="/"               element={<Dashboard />} />
+              <Route path="/books"          element={<Books />} />
+              <Route path="/books/add"      element={<AddBook />} />
+              <Route path="/books/:id"      element={<BookDetails />} />
               <Route path="/books/:id/edit" element={<EditBook />} />
-              <Route path="/categories" element={<Categories />} />
-              <Route path="/inventory" element={<Inventory />} />
+              <Route path="/categories"     element={<Categories />} />
+              <Route path="/inventory"      element={<Inventory />} />
+              <Route path="/payment"        element={<PaymentPage />} />
               {/* 404 fallback */}
               <Route
                 path="*"
